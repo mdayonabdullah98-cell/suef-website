@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stamford University Economics Forum (SUEF)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lucide Icons (via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .selection-blue::selection { background-color: #dbeafe; color: #1e3a8a; }
+    </style>
+</head>
+<body class="min-h-screen bg-white selection-blue">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <div class="flex-shrink-0 flex items-center gap-4">
+                    <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center overflow-hidden border-2 border-blue-900/20 shadow-sm">
+                        <img src="https://scontent.fdac182-1.fna.fbcdn.net/v/t39.30808-6/432549288_914824290340524_2667807056787761681_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=1d70fc&_nc_ohc=02R-sJQLUpAQ7kNvwG43grr&_nc_oc=Adm-647e4EVzw933RnvIpUM8Cz5ngeD2ZXvtk8FoVhapV-iooXlMFeahmHFxwzEoiPs&_nc_zt=23&_nc_ht=scontent.fdac182-1.fna&_nc_gid=1FStFqgick3Vil1JlVZIZA&_nc_ss=8&oh=00_Afxw4wunMw7uPrLd7JY9VeDgXUFezYiTJYqZp3UeFTzU5w&oe=69B45B6A" alt="SUEF Logo" class="w-full h-full object-contain">
+                    </div>
+                    <span id="nav-logo-text" class="text-4xl font-extrabold tracking-tighter text-white">SUEF</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-white/90 hover:text-white transition-colors">Home</a>
+                        <a href="#about" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-white/90 hover:text-white transition-colors">About</a>
+                        <a href="#events" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-white/90 hover:text-white transition-colors">Events</a>
+                        <a href="#blog" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-white/90 hover:text-white transition-colors">Blog</a>
+                        <a href="#team" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-white/90 hover:text-white transition-colors">Team</a>
+                        <a href="#register" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-white/90 hover:text-white transition-colors">Join Us</a>
+                        <a href="#contact" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-white/90 hover:text-white transition-colors">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-gray-100/10 focus:outline-none">
+                        <i data-lucide="menu" id="menu-icon"></i>
+                        <i data-lucide="x" id="close-icon" class="hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 overflow-hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-900 hover:bg-gray-50">Home</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-900 hover:bg-gray-50">About</a>
+                <a href="#events" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-900 hover:bg-gray-50">Events</a>
+                <a href="#blog" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-900 hover:bg-gray-50">Blog</a>
+                <a href="#team" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-900 hover:bg-gray-50">Team</a>
+                <a href="#register" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-900 hover:bg-gray-50">Join Us</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-900 hover:bg-gray-50">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://scontent.fdac182-1.fna.fbcdn.net/v/t39.30808-6/641275119_1421074276382187_5649750123592102659_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=108&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEzYmzU4jnh1cyWfl-ZMMCtTl-7tQtXKqlOX7u1C1cqqeSimsGuQzQVcwTt-wv_ZkY0pHwTWSBmkfhWGcD6phij&_nc_ohc=sQA9rHqRVLQQ7kNvwFPyAdc&_nc_oc=Admj8jh0tiz5pWgOEbnyrIRCd-3tNAWlRJaQbupVkNM0dFHaV3fMAYjh3K6-XbrN8SY&_nc_zt=23&_nc_ht=scontent.fdac182-1.fna&_nc_gid=JnY7eMNnixepzEHIft-BRQ&_nc_ss=8&oh=00_AfyRy8z4fJvbueVPEsOMQSbZMnqHONW2y0iik9qaiEdWVA&oe=69B4B206" alt="SUEF Hero Background" class="w-full h-full object-cover" referrerPolicy="no-referrer">
+            <div class="absolute inset-0 bg-black/45"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl">
+            <div class="animate-fade-in-up">
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight mb-6">
+                    Shaping the <br>
+                    <span class="text-blue-300">Economists of Tomorrow</span>
+                </h1>
+                <p class="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
+                    The Stamford University Economics Forum (SUEF) is a premier academic platform dedicated to fostering intellectual growth, research excellence, and professional leadership among aspiring economists at Stamford University Bangladesh.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#events" class="px-8 py-3 bg-white text-blue-900 font-bold rounded-full hover:bg-blue-50 transition-all flex items-center justify-center gap-2">
+                        Explore Events <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#about" class="px-8 py-3 border-2 border-white text-white font-bold rounded-full hover:bg-white/10 transition-all">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 animate-bounce">
+            <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center p-1">
+                <div class="w-1 h-2 bg-white/50 rounded-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal-left">
+                    <h2 class="text-3xl font-bold text-blue-900 mb-6">About SUEF</h2>
+                    <p class="text-gray-700 text-lg leading-relaxed mb-6">
+                        Founded with the vision of bridging the gap between theoretical knowledge and practical application, the Stamford University Economics Forum (SUEF) serves as a cornerstone for academic and professional development within the Department of Economics.
+                    </p>
+                    <p class="text-gray-700 text-lg leading-relaxed mb-8">
+                        We provide a dynamic environment where students can engage in rigorous research, participate in high-level policy discussions, and develop the leadership skills necessary to navigate the complexities of the global economic landscape.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-900">
+                                <i data-lucide="book-open"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Mission</h4>
+                                <p class="text-sm text-gray-600">To cultivate a culture of research, analytical thinking, and economic literacy among students through inclusive academic initiatives.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-900">
+                                <i data-lucide="users"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Vision</h4>
+                                <p class="text-sm text-gray-600">To be recognized as a leading hub for economic discourse and student leadership, producing graduates who contribute meaningfully to national and global prosperity.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                        <h4 class="font-bold text-blue-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="award" class="w-4 h-4"></i> Our Core Objectives
+                        </h4>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="text-blue-600 shrink-0 mt-0.5 w-4 h-4"></i>
+                                <span>Promote original research and data-driven economic analysis.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="text-blue-600 shrink-0 mt-0.5 w-4 h-4"></i>
+                                <span>Organize seminars, workshops, and symposiums featuring industry experts.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="text-blue-600 shrink-0 mt-0.5 w-4 h-4"></i>
+                                <span>Facilitate networking opportunities between students, alumni, and professionals.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="chevron-right" class="text-blue-600 shrink-0 mt-0.5 w-4 h-4"></i>
+                                <span>Enhance soft skills such as public speaking, case analysis, and leadership.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="relative reveal-right">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800" alt="Students collaborating" class="rounded-3xl shadow-2xl">
+                    <div class="absolute -bottom-6 -left-6 bg-blue-900 text-white p-8 rounded-2xl shadow-xl hidden md:block">
+                        <p class="text-4xl font-bold mb-1">10+</p>
+                        <p class="text-sm opacity-80">Years of Excellence</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center mb-8">
+                <img src="https://scontent.fdac182-1.fna.fbcdn.net/v/t39.30808-6/432549288_914824290340524_2667807056787761681_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeEIIWSV67_UQrxqgSoKASdSLqW7tmKM7Q4upbu2YoztDmf3IQSMgshu1wZVJrdFSju8vt6wGqmen_1jj-6RpTph&_nc_ohc=02R-sJQLUpAQ7kNvwGSIRdk&_nc_oc=AdnELeLgcYAjRCN5Say-cvwn4pvloLDaly4dEulq7ErO8_zft6KE_5Lr1c_WFe_vmxc&_nc_zt=23&_nc_ht=scontent.fdac182-1.fna&_nc_gid=LBEP3-92l6e9MLhqF54gyQ&_nc_ss=8&oh=00_AfyjUEyS8w-I13NwiEMs0DWmKoMrMkfheklkyibchjutLg&oe=69B4CBEA" alt="SUEF Logo" class="w-24 h-24 object-contain rounded-full shadow-md border-4 border-white" referrerPolicy="no-referrer">
+            </div>
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Upcoming Events</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Join our upcoming seminars, workshops, and academic programs.</p>
+                <div class="w-20 h-1.5 bg-blue-900 mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24" id="upcoming-events-grid">
+                <!-- Upcoming events will be injected by JS or hardcoded here -->
+            </div>
+
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Past Events</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">A look back at our successful initiatives and gatherings.</p>
+                <div class="w-20 h-1.5 bg-blue-900 mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="past-events-grid">
+                <!-- Past events will be injected by JS or hardcoded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog / Research Section -->
+    <section id="blog" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Research & Publications</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Exploring economic frontiers through rigorous research and academic discourse.</p>
+                <div class="w-20 h-1.5 bg-blue-900 mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
+                <div class="flex flex-wrap gap-2" id="blog-filters">
+                    <button class="filter-btn active px-6 py-2 rounded-full text-sm font-medium transition-all bg-blue-900 text-white shadow-lg" data-filter="All">All</button>
+                    <button class="filter-btn px-6 py-2 rounded-full text-sm font-medium transition-all bg-gray-100 text-gray-600 hover:bg-gray-200" data-filter="Research">Research</button>
+                    <button class="filter-btn px-6 py-2 rounded-full text-sm font-medium transition-all bg-gray-100 text-gray-600 hover:bg-gray-200" data-filter="Analysis">Analysis</button>
+                    <button class="filter-btn px-6 py-2 rounded-full text-sm font-medium transition-all bg-gray-100 text-gray-600 hover:bg-gray-200" data-filter="Forum News">Forum News</button>
+                    <button class="filter-btn px-6 py-2 rounded-full text-sm font-medium transition-all bg-gray-100 text-gray-600 hover:bg-gray-200" data-filter="Journal">Journal</button>
+                </div>
+                <button id="open-research-modal" class="px-6 py-2 bg-blue-100 text-blue-900 rounded-full text-sm font-bold hover:bg-blue-200 transition-all flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-4 h-4"></i> Submit Research
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="blog-posts-grid">
+                <!-- Blog posts will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Our Leadership Team</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">The dedicated individuals steering SUEF towards its goals.</p>
+                <div class="w-20 h-1.5 bg-blue-900 mx-auto mt-6 rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-24" id="current-team-grid">
+                <!-- Current team will be injected by JS -->
+            </div>
+
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Previous Convenor</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Honoring the leadership that built the foundation of our forum.</p>
+                <div class="w-20 h-1.5 bg-blue-900 mx-auto mt-6 rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="previous-convenors-grid">
+                <!-- Previous convenors will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="stats" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Community Impact</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Our reach and influence within the academic community.</p>
+                <div class="w-20 h-1.5 bg-blue-900 mx-auto mt-6 rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="relative overflow-hidden rounded-3xl p-8 text-center text-white shadow-xl bg-gradient-to-br from-blue-600 to-indigo-700 transition-transform hover:-translate-y-2 duration-300">
+                    <div class="relative z-10">
+                        <h3 class="text-5xl font-extrabold mb-4">70+</h3>
+                        <h4 class="text-xl font-bold mb-4 opacity-90">Total Active Members</h4>
+                        <p class="text-sm leading-relaxed opacity-80">Over 70 students are actively engaged in academic discussions, research initiatives, seminars, and events organized by the Stamford University Economics Forum.</p>
+                    </div>
+                    <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+                </div>
+                <!-- Card 2 -->
+                <div class="relative overflow-hidden rounded-3xl p-8 text-center text-white shadow-xl bg-gradient-to-br from-indigo-600 to-purple-700 transition-transform hover:-translate-y-2 duration-300">
+                    <div class="relative z-10">
+                        <h3 class="text-5xl font-extrabold mb-4">3+</h3>
+                        <h4 class="text-xl font-bold mb-4 opacity-90">Total Events This Year</h4>
+                        <p class="text-sm leading-relaxed opacity-80">Through workshops, seminars SUEF has successfully organized multiple impactful events this year.</p>
+                    </div>
+                    <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+                </div>
+                <!-- Card 3 -->
+                <div class="relative overflow-hidden rounded-3xl p-8 text-center text-white shadow-xl bg-gradient-to-br from-purple-600 to-pink-700 transition-transform hover:-translate-y-2 duration-300">
+                    <div class="relative z-10">
+                        <h3 class="text-5xl font-extrabold mb-4">1</h3>
+                        <h4 class="text-xl font-bold mb-4 opacity-90">Total Publications This Year</h4>
+                        <p class="text-sm leading-relaxed opacity-80">Members of the forum actively contribute to academic research and publications related to economics and policy discussions.</p>
+                    </div>
+                    <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Gallery Section -->
+    <section id="gallery" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Moments from SUEF Activities</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Capturing the essence of our collaborative learning and academic events.</p>
+                <div class="w-20 h-1.5 bg-blue-900 mx-auto mt-6 rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <div class="relative group cursor-pointer rounded-3xl overflow-hidden shadow-lg aspect-video gallery-item" data-src="https://lh3.googleusercontent.com/d/1qo8vYNa_IJhqx6qBUC-t30XFeB1fB1PA">
+                    <img src="https://lh3.googleusercontent.com/d/1qo8vYNa_IJhqx6qBUC-t30XFeB1fB1PA" alt="SUEF Activity 1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" referrerPolicy="no-referrer">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white">
+                            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group cursor-pointer rounded-3xl overflow-hidden shadow-lg aspect-video gallery-item" data-src="https://lh3.googleusercontent.com/d/1HO0UiuxoKN6z94v4q8jG6BOGJuLso1UY">
+                    <img src="https://lh3.googleusercontent.com/d/1HO0UiuxoKN6z94v4q8jG6BOGJuLso1UY" alt="SUEF Activity 2" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" referrerPolicy="no-referrer">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white">
+                            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group cursor-pointer rounded-3xl overflow-hidden shadow-lg aspect-video gallery-item" data-src="https://scontent.fdac182-1.fna.fbcdn.net/v/t39.30808-6/570202090_1325955059227443_3761638618697126751_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeG0F_y9fcIm54qwYD5d6ZXlxkSiJU3nb7XGRKIlTedvtROqckLo55LC8NzPDxBga6Gfn55nsyVUCke8MHq8va5I&_nc_ohc=yg9Sfsw2pbIQ7kNvwF80UsD&_nc_oc=AdlpZXyRWLqiS1OIVRjlrfd1k2DT31Qwt16rmbwQ690jkoz2c_R5kf7Vw5ytvJ4ikDg&_nc_zt=23&_nc_ht=scontent.fdac182-1.fna&_nc_gid=uG7oHrPO4TqirRKMnFs9xA&_nc_ss=8&oh=00_AfwTrXUOP4jgfCDzC8OIKL0Z1hWgL5sxiYhecdvJ5o0gow&oe=69B4B1D7">
+                    <img src="https://scontent.fdac182-1.fna.fbcdn.net/v/t39.30808-6/570202090_1325955059227443_3761638618697126751_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeG0F_y9fcIm54qwYD5d6ZXlxkSiJU3nb7XGRKIlTedvtROqckLo55LC8NzPDxBga6Gfn55nsyVUCke8MHq8va5I&_nc_ohc=yg9Sfsw2pbIQ7kNvwF80UsD&_nc_oc=AdlpZXyRWLqiS1OIVRjlrfd1k2DT31Qwt16rmbwQ690jkoz2c_R5kf7Vw5ytvJ4ikDg&_nc_zt=23&_nc_ht=scontent.fdac182-1.fna&_nc_gid=uG7oHrPO4TqirRKMnFs9xA&_nc_ss=8&oh=00_AfwTrXUOP4jgfCDzC8OIKL0Z1hWgL5sxiYhecdvJ5o0gow&oe=69B4B1D7" alt="SUEF Activity 3" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" referrerPolicy="no-referrer">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white">
+                            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group cursor-pointer rounded-3xl overflow-hidden shadow-lg aspect-video gallery-item" data-src="https://scontent.fdac182-1.fna.fbcdn.net/v/t39.30808-6/571029808_1325954992560783_5194756296801835732_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeFbelarEfZV_h39-rdjXkCIhMb-KC5U1buExv4oLlTVuzs6JJczb1ylspBY_uoow-5PJbdj1YluTT991tvOIq_i&_nc_ohc=pxc7ksYZ824Q7kNvwEh0SnV&_nc_oc=AdnCe-WBs3cgyM0b06xBFC_L1UW9XSLgJaF-lx0NimIQelxhHwJOr1pG5wpW8eLyytU&_nc_zt=23&_nc_ht=scontent.fdac182-1.fna&_nc_gid=Y7GF6Yze0MRs9jTAk5jixA&_nc_ss=8&oh=00_AfwY7QpGS-AO9vnEJ9q8ZHYE4RJsBfec4-3Q5B2XsGfeVw&oe=69B4CA0A">
+                    <img src="https://scontent.fdac182-1.fna.fbcdn.net/v/t39.30808-6/571029808_1325954992560783_5194756296801835732_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeFbelarEfZV_h39-rdjXkCIhMb-KC5U1buExv4oLlTVuzs6JJczb1ylspBY_uoow-5PJbdj1YluTT991tvOIq_i&_nc_ohc=pxc7ksYZ824Q7kNvwEh0SnV&_nc_oc=AdnCe-WBs3cgyM0b06xBFC_L1UW9XSLgJaF-lx0NimIQelxhHwJOr1pG5wpW8eLyytU&_nc_zt=23&_nc_ht=scontent.fdac182-1.fna&_nc_gid=Y7GF6Yze0MRs9jTAk5jixA&_nc_ss=8&oh=00_AfwY7QpGS-AO9vnEJ9q8ZHYE4RJsBfec4-3Q5B2XsGfeVw&oe=69B4CA0A" alt="SUEF Activity 4" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" referrerPolicy="no-referrer">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white">
+                            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group cursor-pointer rounded-3xl overflow-hidden shadow-lg aspect-video gallery-item" data-src="https://scontent.fdac182-1.fna.fbcdn.net/v/t39.30808-6/588956078_1350616710094611_4875430400776378664_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHy2-2n4xGMHDKCoj4Q-HmiUQSklZDRJ3JRBKSVkNEncrZkNKgIul4oWMp1_3GAXF8ZJTYvV7LM-w6MhtNTj4dQ&_nc_ohc=bzstukmwLqwQ7kNvwH5NU72&_nc_oc=AdkCCTMMJYGUnA2bqwBkvRwng7AuyxU-k5V_-9KFQI0Emp3c_kaOIi_Tss_9uCbyo1w&_nc_zt=23&_nc_ht=scontent.fdac182-1.fna&_nc_gid=FGUf3UcmkF3MBN3TxfHKGA&_nc_ss=8&oh=00_AfziJzQE2qc4lgF60jFwB5ODEZE_fKyfXpVL-ikDvkubbw&oe=69B4C00B">
+                    <img src="https://scontent.fdac182-1.fna.fbcdn.net/v/t39.30808-6/588956078_1350616710094611_4875430400776378664_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHy2-2n4xGMHDKCoj4Q-HmiUQSklZDRJ3JRBKSVkNEncrZkNKgIul4oWMp1_3GAXF8ZJTYvV7LM-w6MhtNTj4dQ&_nc_ohc=bzstukmwLqwQ7kNvwH5NU72&_nc_oc=AdkCCTMMJYGUnA2bqwBkvRwng7AuyxU-k5V_-9KFQI0Emp3c_kaOIi_Tss_9uCbyo1w&_nc_zt=23&_nc_ht=scontent.fdac182-1.fna&_nc_gid=FGUf3UcmkF3MBN3TxfHKGA&_nc_ss=8&oh=00_AfziJzQE2qc4lgF60jFwB5ODEZE_fKyfXpVL-ikDvkubbw&oe=69B4C00B" alt="SUEF Activity 5" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" referrerPolicy="no-referrer">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white">
+                            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group cursor-pointer rounded-3xl overflow-hidden shadow-lg aspect-video gallery-item" data-src="https://scontent.fdac182-1.fna.fbcdn.net/v/t39.30808-6/628514702_1409060324250249_5223861190447661430_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEPXhuxqbTw3CsEYvXl7yhw1_LfQma61rDX8t9CZrrWsJb6KqXH-8vafIwdVt5pmmBw3_0snRXRr72fpaMBazqc&_nc_ohc=3IgnHBDnnggQ7kNvwFoePBg&_nc_oc=AdmJu5HbaR3ADdooxGbffG5RO67RZS4isp6hOsIWoi1GRYjP_rN6i9UhRLUP1kkyGdU&_nc_zt=23&_nc_ht=scontent.fdac182-1.fna&_nc_gid=MjLoMHqA5WIccI9FO09RBg&_nc_ss=8&oh=00_Afz-7hn35WBMwlphoHsVOECspfyfyQos1lBSLpdKbFVVyw&oe=69B4C3D0">
+                    <img src="https://scontent.fdac182-1.fna.fbcdn.net/v/t39.30808-6/628514702_1409060324250249_5223861190447661430_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEPXhuxqbTw3CsEYvXl7yhw1_LfQma61rDX8t9CZrrWsJb6KqXH-8vafIwdVt5pmmBw3_0snRXRr72fpaMBazqc&_nc_ohc=3IgnHBDnnggQ7kNvwFoePBg&_nc_oc=AdmJu5HbaR3ADdooxGbffG5RO67RZS4isp6hOsIWoi1GRYjP_rN6i9UhRLUP1kkyGdU&_nc_zt=23&_nc_ht=scontent.fdac182-1.fna&_nc_gid=MjLoMHqA5WIccI9FO09RBg&_nc_ss=8&oh=00_Afz-7hn35WBMwlphoHsVOECspfyfyQos1lBSLpdKbFVVyw&oe=69B4C3D0" alt="SUEF Activity 6" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" referrerPolicy="no-referrer">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white">
+                            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto text-center">
+                <p class="text-lg text-gray-600 italic leading-relaxed">
+                    "Through academic events, research discussions, and collaborative learning, Stamford University Economics Forum continues to create opportunities for students to grow intellectually and professionally."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="py-24 bg-blue-900 text-white overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-blue-800 rounded-full -mr-32 -mt-32 opacity-50"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-800 rounded-full -ml-48 -mb-48 opacity-30"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-6">Join the SUEF Community</h2>
+                    <p class="text-blue-100 text-lg mb-8 leading-relaxed">
+                        Membership in the Stamford University Economics Forum (SUEF) offers a unique opportunity to transcend traditional classroom learning. We invite students who are passionate about economic theory, policy analysis, and social impact to join our ranks.
+                    </p>
+                    <div class="mb-8">
+                        <h4 class="text-xl font-bold text-blue-300 mb-4">Why Join SUEF?</h4>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-blue-400/20 rounded-full flex items-center justify-center shrink-0 mt-1">
+                                    <i data-lucide="award" class="text-blue-300 w-3.5 h-3.5"></i>
+                                </div>
+                                <span class="text-blue-100">Collaborate on original research projects in our dedicated Research Wing.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-blue-400/20 rounded-full flex items-center justify-center shrink-0 mt-1">
+                                    <i data-lucide="award" class="text-blue-300 w-3.5 h-3.5"></i>
+                                </div>
+                                <span class="text-blue-100">Gain priority access to high-level seminars and professional workshops.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-blue-400/20 rounded-full flex items-center justify-center shrink-0 mt-1">
+                                    <i data-lucide="award" class="text-blue-300 w-3.5 h-3.5"></i>
+                                </div>
+                                <span class="text-blue-100">Network with distinguished alumni and industry leaders in the field of economics.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-blue-400/20 rounded-full flex items-center justify-center shrink-0 mt-1">
+                                    <i data-lucide="award" class="text-blue-300 w-3.5 h-3.5"></i>
+                                </div>
+                                <span class="text-blue-100">Earn a Certificate of Active Membership to bolster your professional portfolio.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-blue-400/20 rounded-full flex items-center justify-center shrink-0 mt-1">
+                                    <i data-lucide="award" class="text-blue-300 w-3.5 h-3.5"></i>
+                                </div>
+                                <span class="text-blue-100">Develop essential soft skills through leadership roles and event management.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 shadow-2xl text-gray-900">
+                    <div id="registration-form-container" class="text-center py-8">
+                        <div class="w-20 h-20 bg-blue-100 text-blue-900 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="file-text" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Become a Member</h3>
+                        <p class="text-gray-600 mb-8 leading-relaxed">
+                            To apply for membership, please send your updated CV/Resume directly to our official recruitment email address.
+                        </p>
+                        <a href="mailto:ayonabdullah@yahoo.com" class="inline-flex items-center justify-center gap-3 px-8 py-4 bg-blue-900 text-white rounded-xl font-bold hover:bg-blue-800 transition-all shadow-xl shadow-blue-900/20 group w-full">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                            Send CV via Email
+                        </a>
+                        <div class="mt-6 pt-6 border-t border-gray-100">
+                            <p class="text-xs text-gray-400 uppercase tracking-widest font-bold mb-1">Official Email</p>
+                            <p class="text-blue-900 font-medium">ayonabdullah@yahoo.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Get In Touch</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Have questions or want to collaborate? Reach out to us.</p>
+                <div class="w-20 h-1.5 bg-blue-900 mx-auto mt-6 rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div class="reveal-left">
+                    <div class="bg-white p-8 rounded-3xl shadow-xl h-full flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-8">Direct Contact</h3>
+                        <div class="space-y-6">
+                            <div class="p-6 bg-blue-50 rounded-2xl border border-blue-100 group hover:bg-blue-900 transition-all duration-300">
+                                <h4 class="text-lg font-bold text-blue-900 mb-1 group-hover:text-white transition-colors">NANJIBA JAHAN</h4>
+                                <p class="text-sm font-semibold text-blue-700 mb-4 uppercase tracking-wider group-hover:text-blue-200 transition-colors">Coordinator (SUEF)</p>
+                                <a href="tel:+8801309281917" class="flex items-center gap-3 text-gray-700 font-bold group-hover:text-white transition-colors">
+                                    <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-blue-900 shadow-sm">
+                                        <i data-lucide="phone" class="w-5 h-5"></i>
+                                    </div>
+                                    +880 1309-281917
+                                </a>
+                            </div>
+
+                            <div class="p-6 bg-blue-50 rounded-2xl border border-blue-100 group hover:bg-blue-900 transition-all duration-300">
+                                <h4 class="text-lg font-bold text-blue-900 mb-1 group-hover:text-white transition-colors">FARJANA SULTANA</h4>
+                                <p class="text-sm font-semibold text-blue-700 mb-4 uppercase tracking-wider group-hover:text-blue-200 transition-colors">Convenor (SUEF)</p>
+                                <a href="tel:+8801917456026" class="flex items-center gap-3 text-gray-700 font-bold group-hover:text-white transition-colors">
+                                    <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-blue-900 shadow-sm">
+                                        <i data-lucide="phone" class="w-5 h-5"></i>
+                                    </div>
+                                    +880 1917-456026
+                                </a>
+                            </div>
+                        </div>
+                        <p class="mt-8 text-sm text-gray-500 italic text-center">
+                            Feel free to call us directly for urgent inquiries or collaboration opportunities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col justify-center reveal-right">
+                    <div class="space-y-8">
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-14 h-14 bg-blue-900 text-white rounded-2xl flex items-center justify-center">
+                                <i data-lucide="mail" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-1">Email Us</h4>
+                                <p class="text-gray-600">suef@stamford.edu</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-14 h-14 bg-blue-900 text-white rounded-2xl flex items-center justify-center">
+                                <i data-lucide="calendar" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-1">Office Hours</h4>
+                                <p class="text-gray-600">
+                                    Sunday - Thursday<br>
+                                    10:00 AM - 4:00 PM
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-14 h-14 bg-blue-900 text-white rounded-2xl flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-1">Our Location</h4>
+                                <p class="text-gray-600">
+                                    Department of Economics<br>
+                                    Stamford University Bangladesh<br>
+                                    51 Siddeswari Rd, Dhaka 1217
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="pt-8 border-t border-gray-200">
+                            <h4 class="text-lg font-bold text-gray-900 mb-6">Follow Our Journey</h4>
+                            <div class="flex gap-4">
+                                <a href="https://www.facebook.com/share/1CDmRHaABT/" target="_blank" class="w-12 h-12 bg-white border border-gray-200 rounded-xl flex items-center justify-center text-gray-600 hover:bg-blue-900 hover:text-white hover:border-blue-900 transition-all shadow-sm">
+                                    <i data-lucide="facebook"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-white border border-gray-200 rounded-xl flex items-center justify-center text-gray-600 hover:bg-blue-900 hover:text-white hover:border-blue-900 transition-all shadow-sm">
+                                    <i data-lucide="linkedin"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-white border border-gray-200 rounded-xl flex items-center justify-center text-gray-600 hover:bg-blue-900 hover:text-white hover:border-blue-900 transition-all shadow-sm">
+                                    <i data-lucide="instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-950 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-6">SUEF</h3>
+                    <p class="text-blue-200/70 leading-relaxed max-w-md">
+                        The Stamford University Economics Forum (SUEF) is the premier student-led academic body representing the Department of Economics at Stamford University Bangladesh. We are committed to fostering economic literacy and professional development.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-blue-300">Quick Links</h4>
+                    <ul class="space-y-4 text-blue-200/70">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About SUEF</a></li>
+                        <li><a href="#events" class="hover:text-white transition-colors">Events & Workshops</a></li>
+                        <li><a href="#team" class="hover:text-white transition-colors">Leadership Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-blue-300">Contact Info</h4>
+                    <ul class="space-y-4 text-blue-200/70">
+                        <li class="flex items-center gap-3"><i data-lucide="mail" class="w-4 h-4"></i> suef@stamford.edu</li>
+                        <li class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4"></i> Siddeswari, Dhaka</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-blue-200/50 text-sm">
+                    &copy; <span id="current-year"></span> Stamford University Economics Forum. All rights reserved.
+                </p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-blue-200/50 hover:text-white text-sm transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-blue-200/50 hover:text-white text-sm transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm">
+        <div class="relative max-w-5xl w-full aspect-video rounded-2xl overflow-hidden shadow-2xl">
+            <img src="" alt="Full size" id="modal-image" class="w-full h-full object-contain" referrerPolicy="no-referrer">
+            <button id="close-image-modal" class="absolute top-4 right-4 w-10 h-10 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Gallery Modal -->
+    <div id="gallery-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl relative">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900" id="gallery-title">Event Title</h3>
+                    <p class="text-gray-500 text-sm">Event Gallery</p>
+                </div>
+                <button id="close-gallery" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="p-8 max-h-[70vh] overflow-y-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="gallery-images">
+                    <!-- Gallery images will be injected -->
+                </div>
+                <div class="mt-8 p-6 bg-blue-50 rounded-2xl text-center">
+                    <p class="text-blue-900 font-medium italic" id="gallery-footer-text">
+                        "More high-resolution photos will be added soon."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Abstract Modal -->
+    <div id="abstract-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-blue-950/40 backdrop-blur-sm" id="abstract-overlay"></div>
+        <div class="relative bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="p-8 overflow-y-auto">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="pr-8">
+                        <span id="abstract-category" class="text-[10px] uppercase tracking-widest font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded mb-3 inline-block">Category</span>
+                        <h3 id="abstract-title" class="text-2xl font-bold text-gray-900 leading-tight">Title</h3>
+                        <p id="abstract-meta" class="text-sm text-gray-500 mt-2">Author • Date</p>
+                    </div>
+                    <button id="close-abstract" class="text-gray-400 hover:text-gray-600 p-2 bg-gray-50 rounded-full transition-colors shrink-0">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                
+                <div class="prose prose-blue max-w-none">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="h-px flex-grow bg-gray-100"></div>
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Abstract</span>
+                        <div class="h-px flex-grow bg-gray-100"></div>
+                    </div>
+                    <p id="abstract-content" class="text-gray-700 leading-relaxed whitespace-pre-line text-lg italic font-serif">
+                        Content
+                    </p>
+                </div>
+                
+                <div id="abstract-link-container" class="mt-12 pt-8 border-t border-gray-100 flex justify-center hidden">
+                    <a id="abstract-link" href="#" target="_blank" class="inline-flex items-center gap-3 px-10 py-4 bg-blue-900 text-white rounded-xl font-bold hover:bg-blue-800 transition-all shadow-xl shadow-blue-900/20 group">
+                        Read Full Paper 
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Research Modal -->
+    <div id="research-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-blue-950/40 backdrop-blur-sm" id="research-overlay"></div>
+        <div class="relative bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="text-2xl font-bold text-gray-900">Submit Research Entry</h3>
+                    <button id="close-research" class="text-gray-400 hover:text-gray-600">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                <form id="research-form" name="research" method="POST" data-netlify="true" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Title</label>
+                            <input type="text" name="title" required class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-900 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Author</label>
+                            <input type="text" name="author" required class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-900 outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Category</label>
+                        <select name="category" class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-900 outline-none">
+                            <option value="Forum News">Forum News</option>
+                            <option value="Research">Research</option>
+                            <option value="Analysis">Analysis</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Abstract / Summary</label>
+                        <textarea name="abstract" required rows="5" class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-900 outline-none resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-blue-900 text-white rounded-xl font-bold hover:bg-blue-800 transition-all">
+                        Submit for Review
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>

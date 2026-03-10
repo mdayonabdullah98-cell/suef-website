@@ -1,0 +1,103 @@
+/* Custom Styles for SUEF Static Website */
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Reveal on Scroll */
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Card Hover Effects */
+.event-card, .blog-card, .team-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover, .blog-card:hover, .team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Modal Transitions */
+#gallery-modal, #abstract-modal, #research-modal {
+    transition: opacity 0.3s ease;
+}
+
+#gallery-modal.hidden, #abstract-modal.hidden, #research-modal.hidden {
+    display: none;
+    opacity: 0;
+}
+
+#gallery-modal:not(.hidden), #abstract-modal:not(.hidden), #research-modal:not(.hidden) {
+    display: flex;
+    opacity: 1;
+}
+
+/* Custom Scrollbar for Modals */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1e3a8a;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #1e40af;
+}
+
+/* Navigation Link Active State */
+.nav-link.active {
+    color: #fff !important;
+    font-weight: 700;
+}
+
+#navbar.scrolled .nav-link.active {
+    color: #1e3a8a !important;
+}
+
+/* Image Grayscale to Color transition */
+.gallery-img {
+    filter: grayscale(100%);
+    transition: filter 0.5s ease;
+}
+
+.gallery-img:hover {
+    filter: grayscale(0%);
+}
